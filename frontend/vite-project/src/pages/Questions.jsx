@@ -55,8 +55,8 @@ function Questions() {
     );
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
-      <h1 className="text-3xl font-bold text-center text-blue-600 mb-6">
+    <div className="min-h-screen bg-amber-50 p-6">
+      <h1 className="text-3xl font-bold text-center text-amber-800 mb-6">
         Quiz Questions
       </h1>
 
@@ -64,7 +64,7 @@ function Questions() {
         {questions.map((q, i) => (
           <div
             key={q._id}
-            className="bg-white p-6 rounded-xl shadow-md border border-gray-200"
+            className="bg-white p-6 rounded-xl shadow-md border border-amber-200"
           >
             <h3 className="text-lg font-semibold mb-4">
               {i + 1}. {q.question}
@@ -79,10 +79,10 @@ function Questions() {
                   <input
                     type="radio"
                     name={q._id}
-                    className="w-4 h-4 text-blue-600"
+                    className="w-4 h-4 text-orange-600"
                     onChange={() => handleSelect(q._id, idx)}
                   />
-                  <span className="text-gray-800">{op}</span>
+                  <span className="text-amber-900">{op}</span>
                 </label>
               ))}
             </div>
@@ -94,7 +94,7 @@ function Questions() {
       <div className="text-center mt-8">
         <button
           onClick={handleSubmit}
-          className="bg-blue-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-blue-700 transition shadow-md"
+          className="bg-amber-800 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-orange-700 transition shadow-md"
         >
           Submit Quiz
         </button>

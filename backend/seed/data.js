@@ -1004,7 +1004,8 @@ export const questions = [
   options: [
     "Atomicity, Consistency, Isolation, Durability",
     "Access, Control, Integration, Datastore",
-    "Active, Constant, Independent, Data"
+    "Active, Constant, Independent, Data",
+    "Active, Constant, Isolation, Durability"
   ],
   correctIndex: 0,
   explanation: "ACID properties ensure reliability in transactions."

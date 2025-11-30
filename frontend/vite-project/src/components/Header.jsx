@@ -4,13 +4,13 @@ function Header() {
       <div className="max-w-6xl mx-auto flex justify-between items-center">
 
        
-        <h1 className="text-2xl font-bold text-blue-600">
+        <h1 className="text-2xl font-bold text-amber-900">
           Smart Quiz
         </h1>
 
         
         <nav className="space-x-6 text-gray-700 font-medium">
-          <a href="/" className="hover:text-blue-600 transition">Home</a>
+          <a href="/" className="hover:text-amber-900 transition">Home</a>
         </nav>
 
       </div>

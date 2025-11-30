@@ -23,7 +23,7 @@ export const getQuestionsByTopic = async (req, res) => {
 
     const questions = await Question.aggregate([
       { $match: { topic: topicDoc.name } },
-      { $sample: { size: 2 } }
+      { $sample: { size: 10 } }
     ]);
 
     console.log("Fetched questions:", questions);

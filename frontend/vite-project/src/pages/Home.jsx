@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
 
 function Home() {
   const [topics, setTopics] = useState([]);
@@ -18,33 +16,29 @@ function Home() {
 
   return (
     <>
-    
-    <div className="min-h-screen bg-gray-100 flex flex-col items-center p-6">
-      
-    
-      <h1 className="text-3xl font-bold text-gray-800 mb-6">
-        Select a Quiz Topic
-      </h1>
+      <div className="min-h-screen bg-[#f6f2eb] flex flex-col items-center p-6">
 
+        <h1 className="text-3xl font-bold text-[#4b3f35] mb-6">
+          Select a Quiz Topic
+        </h1>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
 
-        {topics.map(topic => (
-          <Link
-            key={topic._id}
-            to={`/questions/${topic._id}`}
-            className="bg-white shadow-md hover:shadow-lg transition p-6 rounded-xl border border-gray-200"
-          >
-            <button className="w-full text-xl font-semibold text-blue-600 hover:text-blue-800 transition">
-              {topic.name.toUpperCase()}
-            </button>
-          </Link>
-        ))}
+          {topics.map(topic => (
+            <Link
+              key={topic._id}
+              to={`/questions/${topic._id}`}
+              className="bg-[#fffdf8] shadow-sm hover:shadow-lg transition p-6 rounded-xl border border-[#e5dfd4] hover:bg-[#f1ebe2]"
+            >
+              <button className="w-full text-xl font-semibold text-[#6b5648] hover:text-[#4b3f35] transition">
+                {topic.name.toUpperCase()}
+              </button>
+            </Link>
+          ))}
+
+        </div>
 
       </div>
-      
-    </div>
-    
     </>
   );
 }

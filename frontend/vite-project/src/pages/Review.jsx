@@ -27,9 +27,9 @@ function Review() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6 flex flex-col items-center">
+    <div className="min-h-screen bg-amber-50 p-6 flex flex-col items-center">
 
-      <h1 className="text-3xl font-bold text-blue-600 mb-6">
+      <h1 className="text-3xl font-bold text-amber-800 mb-6">
         Answer Review
       </h1>
 
@@ -43,7 +43,7 @@ function Review() {
           const isCorrect = userAnswer === correctAnswer;
 
           return (
-            <div className="bg-white p-6 rounded-xl shadow-md border border-gray-300"
+            <div className="bg-white p-6 rounded-xl shadow-md border border-amber-200"
             >
               <h2 className="text-lg font-semibold mb-4">
                 {index + 1}. {q.question}
@@ -85,7 +85,7 @@ function Review() {
       
       <div className="mt-8">
         <Link to="/">
-          <button className="bg-blue-600 text-white px-6 py-3 rounded-lg text-lg font-semibold hover:bg-blue-700 transition shadow-md">
+          <button className="bg-amber-800 text-white px-6 py-3 rounded-lg text-lg font-semibold hover:bg-orange-700 transition shadow-md">
             Go Back Home
           </button>
         </Link>
