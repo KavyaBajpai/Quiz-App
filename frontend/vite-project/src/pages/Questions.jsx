@@ -35,9 +35,16 @@ function Questions() {
       selected: answers[q._id] ?? -1
     }));
 
-    const res = await axios.post("http://localhost:4000/api/submit", { answers: formatted });
+    const res = await axios.post("http://localhost:4000/api/submit", { answers: formatted, questions: questions });
+    console.log("result", res.data);
+    navigate("/result", {
+    state: {
+    result: res.data,
+    questions,
+    answers
+  }
+});
 
-    navigate("/result", { state: res.data });
   };
 
   if (loading)

@@ -48,4 +48,30 @@ export const getQuestionsByTopic = async (req, res) => {
   }
 };
 
+export const getQuestionsByID = async (req, res) => {
+  const {questions} = req.body;
+
+  try {
+         console.log(questions);
+        const allID = questions.map(q => q._id);
+
+         const data = await Question.find({
+          _id: {$in: allID}
+         });
+
+         return res.status(200).json({
+          success: true,
+          fullQuestions: data
+         });
+  }
+  catch(error){
+       console.error("Error fetching full questions:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch questions"
+    });
+  }
+}
+
 
