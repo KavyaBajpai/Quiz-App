@@ -4,10 +4,11 @@ import { Link } from "react-router-dom";
 
 function Home() {
   const [topics, setTopics] = useState([]);
+  const API = import.meta.env.VITE_API_BASE_URL;
 
   useEffect(() => {
     const fetchTopics = async () => {
-      const res = await axios.get("http://localhost:4000/api/topics/quiztopics");
+      const res = await axios.get(`${API}/api/topics/quiztopics`);
       setTopics(res.data.topics);
       console.log(res.data.topics)
     };

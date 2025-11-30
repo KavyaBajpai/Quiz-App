@@ -5,6 +5,7 @@ import axios from "axios";
 function Questions() {
   const { topicId } = useParams();
   const navigate = useNavigate();
+  const API = import.meta.env.VITE_API_BASE_URL;
 
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState({});
@@ -13,7 +14,7 @@ function Questions() {
   useEffect(() => {
     const loadQuestions = async () => {
       try {
-        const res = await axios.get(`http://localhost:4000/api/questions/${topicId}`);
+        const res = await axios.get(`${API}/api/questions/${topicId}`);
         setQuestions(res.data.questions);
       } catch (err) {
         console.error(err);
@@ -35,7 +36,7 @@ function Questions() {
       selected: answers[q._id] ?? -1
     }));
 
-    const res = await axios.post("http://localhost:4000/api/submit", { answers: formatted, questions: questions });
+    const res = await axios.post(`${API}/api/submit`, { answers: formatted, questions: questions });
     console.log("result", res.data);
     navigate("/result", {
     state: {

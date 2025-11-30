@@ -7,6 +7,7 @@ function Review() {
   console.log("state reeived", state);
   const { result, questions, answers } = state;
   const [fullQ, setFullQ] = useState([]);
+ const API = import.meta.env.VITE_API_BASE_URL;
 //   console.log("logging result", result);
 //   console.log("logging questions", questions);
 //   console.log("logging answers", answers);
@@ -14,7 +15,7 @@ function Review() {
   useEffect(()=>{
      const getQuestions = async () => {
         console.log("running the function")
-        const response = await axios.post("http://localhost:4000/api/questions/byId", {
+        const response = await axios.post(`${API}/api/questions/byId`, {
             questions
         });
 
