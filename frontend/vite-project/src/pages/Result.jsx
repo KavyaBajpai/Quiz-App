@@ -1,0 +1,41 @@
+import { useLocation, Link } from "react-router-dom";
+
+function Result() {
+  const { state } = useLocation(); 
+
+  return (
+    <div className="min-h-screen bg-gray-100 flex justify-center items-center p-6">
+      <div className="bg-white max-w-md w-full p-8 rounded-xl shadow-lg border border-gray-200 text-center">
+
+        <h1 className="text-3xl font-bold text-blue-600 mb-6">
+          Quiz Results
+        </h1>
+
+        <div className="space-y-3 text-lg font-medium text-gray-700">
+          <p>Total Questions: <span className="font-semibold">{state.total}</span></p>
+          <p className="text-green-600">
+            Correct: <span className="font-semibold">{state.correct}</span>
+          </p>
+          <p className="text-red-600">
+            Incorrect: <span className="font-semibold">{state.incorrect}</span>
+          </p>
+        </div>
+
+        <hr className="my-6" />
+
+        <div className="text-2xl font-bold text-gray-800 mb-6">
+          Score: {Math.round((state.correct / state.total) * 100)}%
+        </div>
+
+        <Link to="/">
+          <button className="bg-blue-600 text-white px-6 py-3 rounded-lg text-lg font-semibold hover:bg-blue-700 transition shadow-md">
+            Go Back Home
+          </button>
+        </Link>
+
+      </div>
+    </div>
+  );
+}
+
+export default Result;
